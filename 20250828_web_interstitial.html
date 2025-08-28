@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+
+    .main {
+      margin: 10px;
+      text-align: center;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: #e9204a;
+      /* Red background */
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+      position: relative;
+      padding: 20px;
+      width: 90%;
+      max-width: 350px;
+      box-sizing: border-box;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      /* To contain the confetti and coins */
+      border: 2px solid #ffcc00;
+      /* Yellow border */
+    }
+
+    .modal-bottom {
+      margin-top: 30px;
+    }
+
+    .close-button-top {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .header-text {
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      position: relative;
+      z-index: 2;
+      /* Ensure text is above background elements */
+    }
+
+    .gift-box-container {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 200px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .gift-icon {
+      font-size: 60px;
+      /* Using unicode character as a placeholder */
+      color: #ff4d4d;
+    }
+
+    .points-awarded {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffcc00;
+      /* Yellow for points */
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .points-awarded span {
+      font-size: 20px;
+      margin-right: 5px;
+      color: #ffcc00;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      margin-top: 10px;
+      color: #ccc;
+      position: relative;
+      z-index: 2;
+    }
+
+    .close-button-bottom {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: white;
+      cursor: pointer;
+      margin-top: 30px;
+      padding: 10px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      /* Separator line */
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .rounded-red-button {
+      background-color: #e9204a;
+      /* A vibrant red color */
+      color: white;
+      /* White text for contrast */
+      padding: 12px 24px;
+      /* Adjust padding for size */
+      border: none;
+      /* Removes the default button border */
+      border-radius: 25px;
+      /* Creates the rounded shape */
+      font-size: 16px;
+      /* Sets the font size */
+      cursor: pointer;
+      /* Changes the cursor to a pointer on hover */
+      font-weight: bold;
+      /* Makes the text bold */
+      text-align: center;
+      text-decoration: none;
+      /* Removes underline for links styled as buttons */
+      display: inline-block;
+      /* Allows padding and other properties to work correctly */
+      transition: background-color 0.3s ease;
+      /* Smooth transition for hover effect */
+    }
+
+    /* Optional hover effect to make it interactive */
+    .rounded-red-button:hover {
+      background-color: #c01a3c;
+      /* A slightly darker red on hover */
+    }
+  </style>
+  <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <script>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+      // Define a web interstitial ad slot.
+      var interstitialSlot = googletag.defineOutOfPageSlot(
+        '/6744/kanamori/misc/adunit28',
+        googletag.enums.OutOfPageFormat.INTERSTITIAL);
+
+      if (interstitialSlot) {
+        interstitialSlot.addService(googletag.pubads());
+        googletag.enableServices();
+        googletag.display(interstitialSlot);
+        if (googletag.pubads().isInitialLoadDisabled()) {
+          googletag.pubads().refresh([interstitialSlot]);
+        }
+      }
+    });
+  </script>
+
+</head>
+
+<body>
+  <main class="main">
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa amet aut fugiat rem reprehenderit, id nesciunt
+      vero officiis porro omnis dolores consequuntur ducimus dignissimos velit doloribus, cum eos? Numquam, unde?</p>
+    <button id="redeem_button" class="rounded-red-button">特典を獲得する</button>
+  </main>
+  <dialog id="modal_overlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <a href="#close" id="close_button_top" class="close-button-top">&times;</a>
+      <div class="header-text">特典獲得おめでとう！</div>
+
+      <div class="gift-box-container">
+        <span class="gift-icon">🎁</span>
+        <div class="points-awarded">
+          <span>P</span>10p
+        </div>
+      </div>
+
+      <div class="sub-text">
+        進呈しました！
+        <br>
+        ポイントの反映には
+        <br>
+        1週間程度かかります
+      </div>
+      <div class="modal-bottom">
+        <a href="#close" id="close_button_bottom" class="close-button-bottom">閉じる</a>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('modal_overlay');
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+      function showModal() {
+        modal.classList.remove('hidden');
+      }
+      const closeBtnTop = document.getElementById('close_button_top');
+      const closeBtnBottom = document.getElementById('close_button_bottom');
+      closeBtnTop.addEventListener('click', closeModal);
+      closeBtnBottom.addEventListener('click', closeModal);
+
+      const redeemBtn = document.getElementById('redeem_button');
+      redeemBtn.addEventListener('click', showModal);
+    });
+  </script>
+</body>
+
+</html>
